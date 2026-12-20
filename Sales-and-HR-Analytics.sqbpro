@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="D:/Data Science/Sql/New folder/Sales-and-HR-Analytics.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1991"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Customers" custom_title="0" dock_id="2" table="4,9:mainCustomers"/><dock_state state="000000ff00000000fd0000000100000002000004f400000219fc0100000002fb000000160064006f0063006b00420072006f00770073006500310100000000000004f40000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000000004f40000012100ffffff0000026e0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Customers" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="96"/><column index="2" value="117"/><column index="3" value="85"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="Creation of tables">-- 1. Remove old tables first (in reverse order of dependencies)
+DROP TABLE IF EXISTS Sales;
+DROP TABLE IF EXISTS Employees;
+DROP TABLE IF EXISTS Customers;
+DROP TABLE IF EXISTS Products;
+DROP TABLE IF EXISTS Department;
+
+-- 2. Table 1: Departments
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name TEXT
+);
+
+INSERT INTO Department (dept_id, dept_name) VALUES
+(1, 'IT'),
+(2, 'HR'),
+(3, 'Sales'),
+(4, 'Marketing'),
+(5, 'Finance');
+
+-- 3. Table 2: Employees
+CREATE TABLE Employees (
+    Employee_ID INT PRIMARY KEY,
+    Employee_Name TEXT,
+    dept_id INT,
+    Salary INT,
+    Manager_ID INT,
+    Joining_Date DATE,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+
+INSERT INTO Employees (Employee_ID, Employee_Name, dept_id, Salary, Manager_ID, Joining_Date) VALUES
+(101, 'Ali', 1, 80000, NULL, '2022-01-15'),
+(102, 'Ahmed', 1, 60000, 101, '2023-03-10'),
+(103, 'Usman', 2, 55000, NULL, '2021-06-20'),
+(104, 'Bilal', 3, 90000, NULL, '2022-08-12'),
+(105, 'Hamza', 3, 65000, 104, '2023-05-18'),
+(106, 'Hassan', 4, 50000, NULL, '2024-01-10'),
+(107, 'Umar', 5, 75000, NULL, '2022-11-25'),
+(108, 'Zain', 1, 70000, 101, '2024-02-15'),
+(109, 'Saad', 3, 45000, 104, '2024-06-01'),
+(110, 'Ahsan', 5, 85000, NULL, '2021-09-05');
+
+-- 4. Table 3: Customers
+CREATE TABLE Customers (
+    Customer_ID INT PRIMARY KEY,
+    Customer_Name TEXT,
+    City TEXT
+);
+
+INSERT INTO Customers (Customer_ID, Customer_Name, City) VALUES
+(1, 'Customer A', 'Islamabad'),
+(2, 'Customer B', 'Lahore'),
+(3, 'Customer C', 'Karachi'),
+(4, 'Customer D', 'Rawalpindi'),
+(5, 'Customer E', 'Peshawar'),
+(6, 'Customer F', 'Islamabad');
+
+-- 5. Table 4: Products
+CREATE TABLE Products (
+    Product_ID INT PRIMARY KEY,
+    Product_Name TEXT,
+    Category TEXT,
+    Price INT,
+    Stock INT
+);
+
+INSERT INTO Products (Product_ID, Product_Name, Category, Price, Stock) VALUES
+(1, 'Laptop', 'Electronics', 150000, 10),
+(2, 'Mouse', 'Accessories', 1500, 50),
+(3, 'Keyboard', 'Accessories', 3000, 30),
+(4, 'Monitor', 'Electronics', 45000, 15),
+(5, 'Headphones', 'Accessories', 5000, 25),
+(6, 'Printer', 'Electronics', 35000, 8);
+
+-- 6. Table 5: Sales
+CREATE TABLE Sales (
+    Sale_ID INT PRIMARY KEY,
+    Employee_ID INT,
+    Customer_ID INT,
+    Product_ID INT,
+    Quantity INT,
+    Sale_Date DATE,
+    FOREIGN KEY (Employee_ID) REFERENCES Employees(Employee_ID),
+    FOREIGN KEY (Customer_ID) REFERENCES Customers(Customer_ID),
+    FOREIGN KEY (Product_ID) REFERENCES Products(Product_ID)
+);
+
+INSERT INTO Sales (Sale_ID, Employee_ID, Customer_ID, Product_ID, Quantity, Sale_Date) VALUES
+(1, 104, 1, 1, 1, '2025-01-05'),
+(2, 105, 2, 2, 2, '2025-01-10'),
+(3, 109, 3, 3, 3, '2025-01-15'),
+(4, 104, 4, 4, 2, '2025-02-05'),
+(5, 105, 1, 5, 4, '2025-02-12'),
+(6, 109, 5, 6, 1, '2025-02-20'),
+(7, 104, 2, 1, 1, '2025-03-01'),
+(8, 105, 3, 3, 2, '2025-03-10'),
+(9, 109, 6, 4, 1, '2025-03-15'),
+(10, 104, 5, 5, 3, '2025-04-05'),
+(11, 105, 4, 2, 5, '2025-04-10'),
+(12, 109, 1, 6, 2, '2025-04-15');
+</sql><sql name="SQL_Sales_HR_Analytics_Report">---Q1..Total number of employees
+
+SELECT count(*) Employee_total FROM Employees;
+
+--Q2..Total number of departments
+
+SELECT count(*) as total_department FROM Department;
+
+--Q3..Department-wise employee count.
+
+SELECT d.dept_name, count(*) total_emp
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY dept_name;
+
+--Q4..Department-wise average salary.
+
+SELECT d.dept_name, round (avg(Salary),2)as avg_sal
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY dept_name;
+
+--Q5..Highest-paid employee.
+
+SELECT Employee_Name,Salary as Highest_paid_Employee
+FROM Employees
+WHERE Salary =(SELECT max(Salary) FROM Employees);
+
+--Q6..Lowest-paid employee
+
+SELECT Employee_Name,Salary as lowest_paid
+FROM Employees
+WHERE Salary =(SELECT min(Salary) FROM Employees);
+
+--Q7..Total sales revenue
+
+SELECT sum(s.Quantity * p.Price) as Total_sales_revenue
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID;
+
+---Q8..Monthly sales performance.
+SELECT strftime('%Y-%m',s.Sale_Date) as sale_month,
+		count(s.Sale_ID) as total_orders,
+		sum(s.Quantity * p.Price) as monthly_revenue
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY sale_month
+ORDER BY sale_month;
+
+
+---Q9..Top five selling employees.
+SELECT Employee_Name,
+	   sum(s.Quantity * p.Price) as total_sales
+FROM Sales s
+JOIN Products p ON s.Product_ID = p.Product_ID
+JOIN Employees e ON e.Employee_ID = s.Employee_ID
+GROUP BY e.Employee_ID,e.Employee_Name
+ORDER BY  total_sales DESC
+LIMIT 5;
+
+
+--Q10..Top three selling products.
+SELECT p.Product_ID,
+	   p.Product_Name,
+	   sum(s.Quantity * p.Price) as total_sales
+FROM Sales s
+JOIN Products p ON s.Product_ID = p.Product_ID
+GROUP BY p.Product_ID,p.Product_Name
+ORDER BY  total_sales DESC
+LIMIT 3;
+
+--Q11..Customers with the highest purchase amounts.
+SELECT c.Customer_ID,
+	   c.Customer_Name,
+	   sum(s.Quantity * p.Price) as total_purchase
+FROM Sales s
+JOIN customers c ON c.Customer_ID = s.Customer_ID
+JOIN Products p ON s.Product_ID = p.Product_ID
+GROUP BY c.Customer_ID,c.Customer_Name
+ORDER BY  total_purchase DESC;
+
+
+---Q12..Employees without sales.
+SELECT e.Employee_ID,
+	   e.Employee_Name,
+	   s.Sale_ID
+FROM Employees e
+LEFT JOIN Sales s
+ON e.Employee_ID = s.Employee_ID
+WHERE s.Sale_ID is NULL;
+
+--Q13..Department-wise employee rankings.
+SELECT e.Employee_ID,
+	   e.Employee_Name,
+	   e.Salary,
+	   d.dept_name,
+	   dense_rank() OVER(PARTITION BY d.dept_name ORDER BY e.Salary DESC ) as dept_ranking
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id;
+
+
+--Q14..Monthly sales growth comparison.
+WITH monthly_sales AS (SELECT strftime('%Y-%m',s.Sale_Date) as sale_month,
+		sum(s.Quantity * p.Price) as monthly_revenue
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY sale_month)
+
+SELECT sale_month,
+	   monthly_revenue,
+	   LAG(monthly_revenue) OVER(ORDER BY sale_month) AS prev_month_revenue,
+	   monthly_revenue -LAG(monthly_revenue) OVER(ORDER BY sale_month) AS sale_growth
+	   FROM monthly_sales
+	   ORDER BY sale_month;
+	   
+
+---Q15..Employee sales contribution percentage.
+WITH emp_sales AS(
+	SELECT e.Employee_Name,
+	sum(s.Quantity * p.Price) as emp_sal
+FROM Employees e
+JOIN Sales s ON e.Employee_ID = s.Employee_ID
+JOIN Products p ON p.Product_ID = s.Product_ID
+GROUP BY e.Employee_ID,e.Employee_Name
+)
+SELECT Employee_Name,
+       emp_sal,
+       round((emp_sal * 100.0)/ sum(emp_sal) OVER(),2) as contribution_percentage
+FROM emp_sales 
+ORDER BY contribution_percentage DESC;</sql><current_tab id="1"/></tab_sql></sqlb_project>
