@@ -1,0 +1,899 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="Business_Analytics.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1247"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Sales" custom_title="0" dock_id="1" table="4,5:mainSales"/><dock_state state="000000ff00000000fd0000000100000002000004f400000219fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000004f40000012100ffffff000004f40000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Department" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort><column index="0" mode="0"/></sort><column_widths><column index="1" value="136"/><column index="2" value="140"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Employees" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="96"/><column index="2" value="118"/><column index="3" value="61"/><column index="4" value="49"/><column index="5" value="90"/><column index="6" value="95"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Products" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="84"/><column index="2" value="106"/><column index="3" value="93"/><column index="4" value="54"/><column index="5" value="45"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Sales" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort><column index="1" mode="0"/></sort><column_widths><column index="1" value="61"/><column index="2" value="96"/><column index="3" value="96"/><column index="4" value="84"/><column index="5" value="65"/><column index="6" value="85"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="customers" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="96"/><column index="2" value="117"/><column index="3" value="116"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="table_creations">---Create the following five tables---
+---Table 1: Departments---------------
+CREATE TABLE Department(dept_id INT PRIMARY KEY,
+						dept_name TEXT
+)
+INSERT INTO Department (dept_id,dept_name)
+VALUES(1,'IT'),
+	  (2,'HR'),
+	  (3,'Sales'),
+	  (4,'Marketing'),
+	  (5,'Finance')
+
+
+---Table 2: Employees------
+	  
+CREATE TABLE Employees (
+		Employee_ID INT PRIMARY KEY,
+		Employee_Name TEXT,
+		dept_id INT,
+		Salary INT,
+		Manager_ID INTEGER,
+		Joining_Date date,
+		FOREIGN KEY (dept_id) REFERENCES Department (dept_id)
+)
+
+INSERT INTO Employees (Employee_ID,Employee_Name,dept_id,Salary,Manager_ID,Joining_Date)
+VALUES (101, 'Ali',1, 80000,NULL,'2022-01-15'),
+	   (102, 'Ahmed',1, 60000,101, '2023-03-10'),
+	   (103, 'Usman',2,55000,NULL,'2021-06-20'),
+	   (104,'Bilal',3,90000,NULL,'2022-08-12'),
+	   (105,'Hamza',3,65000,104,'2023-05-18'),
+	   (106,'Hassan',4,50000,NULL,'2024-01-10'),
+	   (107,'Umar',5,75000,NULL,'2022-11-25'),
+	   (108,'Zain',1,70000,101,'2024-02-15'),
+	   (109,'Saad',3,45000,104,'2024-06-01'),
+	   (110,'Ahsan',5,85000,NULL,'2021-09-05');
+	   
+
+----Table 3: Customers-------
+	   
+CREATE TABLE customers(Customer_ID INT,Customer_Name TEXT,City TEXT)
+
+INSERT INTO customers (Customer_ID,Customer_Name,City)
+  VALUES(1,'Customer A','Islamabad'),
+		(2,'Customer B','Lahore'),
+		(3,'Customer C','Karachi'),
+		(4,'Customer D','Rawalpindi'),
+		(5,'Customer E','Peshawar'),
+		(6,'Customer F','Islamabad');
+
+		
+---Table 4: Products------	
+	
+CREATE TABLE Products (
+	Product_ID INT,
+	Product_Name TEXT,
+	Category TEXT,
+	Price INT, 
+	Stock INT
+);
+
+INSERT INTO Products (
+	Product_ID,
+	Product_Name,
+	Category,
+	Price,
+	Stock
+)
+VALUES (1,'Laptop','Electronics',150000,10),
+	   (2,'Mouse','Accessories',1500,50),
+	   (3,'Keyboard','Accessories',3000,30),
+	   (4,'Monitor','Electronics',45000,15),
+	   (5,'Headphones','Accessories',5000,25),
+	   (6,'Printer','Electronics',35000,8)
+
+--.......Table 5_Sales.............
+	   
+CREATE TABLE Sales(
+		Sale_ID INT,
+		Employee_ID INT,
+		Customer_ID INT,
+		Product_ID INT,
+		Quantity INT,
+		Sale_Date date
+)
+INSERT INTO Sales(Sale_ID,Employee_ID,Customer_ID,Product_ID,Quantity,Sale_Date)
+		VALUES(1,104,1,1,1,'2025-01-05'),
+			  (2,105,2,2,2,'2025-01-10'),
+			  (3,109,3,3,3,'2025-01-15'),
+			  (4,104,4,4,2,'2025-02-05'),
+			  (5,105,1,5,4,'2025-02-12'),
+			  (6,109,5,6,1,'2025-02-20'),
+			  (7,104,2,1,1,'2025-03-01'),
+			  (8,105,3,3,2,'2025-03-10'),
+			  (9,109,6,4,1,'2025-03-15'),
+			  (10,104,5,5,3,'2025-04-05'),
+			  (11,105,4,2,5,'2025-04-10'),
+			  (12,109,1,6,2,'2025-04-15')</sql><sql name="Basic SQL Commands&#13;">--Q1..Display all records from the Employees table.
+
+SELECT * FROM Employees;
+
+--Q2..Display only Employee_Name and Salary.
+
+SELECT Employee_Name,Salary FROM Employees;
+
+--Q3..Find employees earning more than 60,000.
+
+SELECT Salary FROM Employees
+WHERE Salary &gt; 60000;
+
+--Q4..Find employees earning less than 70,000.
+
+SELECT Salary FROM Employees
+WHERE Salary &lt; 70000;
+
+--Q5..Display employees whose salary is between 50,000 and 90,000.
+
+SELECT Salary FROM Employees
+WHERE Salary BETWEEN 50000 AND 90000;
+
+--Q6..Find employees working in IT, Sales, or Finance departments.
+
+SELECT Employee_Name FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE dept_name IN ('IT','Sales','Finance');
+
+--Q7..Display employees whose names start with 'A'.
+
+SELECT Employee_Name FROM Employees
+WHERE Employee_Name like 'A%';
+
+SELECT Employee_Name FROM Employees
+WHERE Employee_Name like '%a%';
+
+--Q8..Display all employees in ascending order of salary.
+
+SELECT Salary FROM Employees
+ORDER BY Salary ASC;
+
+--Q9..Display the top five highest-paid employees.
+
+SELECT Salary FROM Employees
+ORDER BY Salary DESC
+LIMIT 5;
+
+</sql><sql name="SQL Operators &amp; Filtering&#13;">--Q10..Use AND to find employees earning more than 50,000 and working in department 1.
+	
+SELECT Employee_Name FROM Employees e
+		JOIN Department d
+		ON e.dept_id = d.dept_id
+WHERE e.Salary &gt; 50000 AND d.dept_id = 1;
+	
+--Q11..Use OR to find employees working in department 1 or department 3.
+
+SELECT Employee_Name FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE e.Employee_Name = d.dept_id = 1 or d.dept_id = 3;
+
+--Q12..Use NOT to exclude employees from department 2.
+
+SELECT Employee_Name FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_id != 2;
+
+--Q13..Use IN to find employees belonging to departments 1, 3, and 5.
+
+SELECT Employee_Name FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE d.dept_id IN ('1','3','5');
+
+--Q14..Use BETWEEN to find employees with salaries between 60,000 and 85,000.
+
+SELECT Employee_Name FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+WHERE Salary BETWEEN 60000 AND 85000;
+
+--Q15..Use LIKE to find employees whose names end with 'n'.
+
+SELECT Employee_Name FROM Employees
+WHERE Employee_Name like '%n%';
+
+--Q16..Use IS NULL to find employees without managers
+
+SELECT Employee_Name FROM Employees
+WHERE Manager_ID is NULL;
+
+
+--Q17..Use IS NOT NULL to find employees who have managers.
+
+SELECT Employee_Name FROM Employees 
+WHERE Manager_ID is NOT NULL;
+
+--Q18..Use DISTINCT to display unique department IDs.
+
+SELECT DISTINCT dept_name FROM Department;
+
+</sql><sql name="Aggregate Functions">--Q20..Calculate the total salary of all employees.
+
+SELECT sum(Salary) as total_salary FROM Employees;
+
+--Q21..Calculate the average employee salary.
+
+SELECT avg(Salary) As avg_salary FROM Employees;
+
+--Q22..Find the maximum salary.
+
+SELECT max(Salary) MAX_Salary FROM Employees;
+
+--Q23..Find the minimum salary.
+
+SELECT min(Salary) as min_salary FROM Employees;
+
+--Q24..Count the total number of employees.
+
+SELECT count(*) total_employee FROM Employees;
+
+--Q25.. Count the total number of customers.
+
+SELECT count(*) total_customers FROM customers;
+
+--Q26..Calculate total sales revenue.
+
+SELECT sum(s.Quantity * p.Price) As total_revenue
+FROM Sales s
+JOIN Products p
+ON p.Product_ID = s.Product_ID;
+
+---Q27..Find the total quantity sold for each product
+
+SELECT count(*) FROM Sales
+GROUP BY Product_ID;
+
+---Q28..Calculate average product price.
+
+SELECT avg(Price) FROM Products;
+
+--Q29..Find the number of employees in each department.
+
+SELECT d.dept_name,count(Employee_ID) FROM Employees s
+JOIN Department d
+ON s.dept_id = d.dept_id
+GROUP BY dept_name;</sql><sql name="GROUP BY &amp; HAVING">--Q30..Calculate total salary department-wise.
+
+SELECT d.dept_name,
+       sum(e.Salary) as total_salary
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+
+---Q31..Calculate average salary department-wise.
+
+SELECT d.dept_name,
+	   avg(e.Salary) as avg_salary
+FROM Employees e
+JOIN Department d 
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name
+
+--Q32..Count employees in each department.
+
+SELECT d.dept_name, count(Employee_ID)As Total_employee
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+
+
+--Q33..Find departments having more than one employee.
+
+SELECT d.dept_name,count(*) as emp_total
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name
+HAVING  count(*)&gt; 1
+
+--Q34..Find departments whose average salary is greater than 60,000.
+
+SELECT d.dept_name, avg(Salary) as avg_sal
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY d.dept_name
+HAVING avg_sal &gt; 60000;
+
+--35..Calculate total sales revenue for each employee.
+SELECT e.Employee_Name,sum(s.Quantity * p.Price) as revenue_by_emp
+FROM Employees e
+JOIN Sales s
+ON e.Employee_ID = s.Employee_ID
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY e.Employee_ID,Employee_Name;
+
+--Q36..Find employees whose total sales revenue is greater than 100,000.
+
+SELECT e.Employee_Name,sum(s.Quantity * p.Price) as revenue_by_emp
+FROM Employees e
+JOIN Sales s
+ON e.Employee_ID = s.Employee_ID
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY e.Employee_ID,Employee_Name
+HAVING revenue_by_emp &gt;100000;
+
+--Q37..Find products having total sold quantity greater than 3.
+SELECT p.Product_Name,sum(s.Quantity) as total_q
+FROM Sales s
+JOIN Products p 
+ON p.Product_ID = s.Product_ID
+GROUP BY p.Product_Name,s.Quantity
+HAVING sum(s.Quantity)&gt;3;
+
+--</sql><sql name="SQL JOINS">--Q38..Use INNER JOIN to display employee names with department names.
+
+SELECT e.Employee_Name,d.dept_name
+FROM Employees e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
+
+
+--Q39..Use LEFT JOIN to display all employees and their departments.
+
+SELECT e.Employee_Name,d.dept_name
+FROM Employees e
+LEFT JOIN Department d
+ON e.dept_id = d.dept_id;
+
+---Q40..Use CROSS JOIN to combine employees and departments.
+
+SELECT e.Employee_Name,d.dept_name
+FROM Employees e
+CROSS JOIN Department d
+
+--Q41..Use Self JOIN to display employee names and manager names.
+
+SELECT e.Employee_Name As employee,
+	   m.Employee_Name As Manager
+FROM Employees e
+LEFT JOIN Employees m
+ON e.Employee_ID = m.Manager_ID;
+
+---Q42..Display customer names with their sales transactions.
+
+SELECT c.Customer_Name,s.Product_ID,s.Quantity,s.Sale_Date
+FROM customers c
+JOIN Sales s
+ON c.Customer_ID = s.Customer_ID;
+
+---Q43..Display product names with their sales quantities.
+
+SELECT p.Product_Name,s.Quantity
+FROM Products p
+JOIN Sales s
+ON p.Product_ID = s.Product_ID;
+
+--Q44..Display employee names, department names, and total sales.
+
+SELECT e.Employee_Name,
+	   d.dept_name,
+	   sum(s.Quantity * p.Price) as total_sales
+FROM Employees e
+JOIN Department d ON e.dept_id = d.dept_id
+JOIN Sales s ON e.Employee_ID = s.Employee_ID
+JOIN Products p ON p.Product_ID = s.Product_ID
+GROUP BY e.Employee_ID,e.Employee_Name,d.dept_name;
+
+---Q45..Find employees who have not made any sales
+
+SELECT c.Customer_Name 
+FROM Customers c
+JOIN Sales s ON c.Customer_ID = s.Customer_ID
+WHERE s.Sale_ID is NULL
+
+---Q46..Join all five tables to generate a complete sales report.
+
+SELECT s.Sale_ID,
+       s.Sale_Date,
+       c.Customer_Name,
+       p.Product_Name,
+       e.Employee_Name,
+       d.dept_name,
+       s.Quantity,
+       p.Price,
+       (s.Quantity * p.Price) AS Total_Amount	
+FROM Employees e
+JOIN Department d ON e.dept_id = d.dept_id
+JOIN Sales s ON e.Employee_ID =s.Employee_ID
+JOIN Products p ON p.Product_ID = s.Product_ID
+JOIN customers c ON c.Customer_ID = s.Customer_ID
+ 
+</sql><sql name=" CASE WHEN &amp; Conditional Logic">
+---Q47..Categorize employees into High, Medium, and Low salary groups.
+
+SELECT Employee_ID,Employee_Name,
+CASE
+WHEN Salary &lt;60000 THEN 'LOW'
+WHEN Salary BETWEEN 60000 AND 75000 THEN 'medium'
+ELSE 'high'
+END As Category_salary
+FROM Employees 
+
+
+--Q48..Categorize products based on their prices.
+
+SELECT Product_ID,Product_Name,
+CASE
+WHEN Price &lt;20000 THEN 'low'
+WHEN Price BETWEEN 20000 AND 100000 THEN 'medium'
+ELSE 'high'
+END As Category_product_by_price
+FROM Products
+
+---Q49..Create a sales performance category:
+
+SELECT s.Sale_ID,
+	   (s.Quantity * p.Price) as total_price,
+CASE 
+WHEN (s.Quantity * p.Price) &gt; 80000 THEN 'High'
+WHEN (s.Quantity * p.Price) &gt;= 30000 THEN 'medium'
+ELSE 'low'
+END as sale_performance
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+ORDER BY total_price DESC;
+
+
+--Q50..Revenue above 100,000: Excellent
+
+SELECT sum(s.Quantity * p.Price) As total_revenue,
+CASE 
+WHEN (s.Quantity * p.Price) &gt; 100000 THEN 'Excellent'
+END as revenue_above_100000
+FROM sales s 
+JOIN Products p
+ON s.Product_ID = p.Product_ID;
+
+---Q51..Revenue between 50,000 and 100,000: Good
+
+SELECT sum(s.Quantity * p.Price) As total_revenue,
+CASE 
+WHEN (s.Quantity * p.Price) BETWEEN 50000 AND 100000 THEN 'Good'
+ELSE 'need Improvement'
+END as _between_50000_and_100000
+FROM sales s 
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY p.Product_ID , p.Product_Name
+
+SELECT s.Sale_ID,
+	   (s.Quantity * p.Price) as revenue,
+CASE 
+WHEN (s.Quantity * p.Price) &gt; 100000 THEN 'Exellent'
+WHEN (s.Quantity * p.Price) BETWEEN 50000 AND 100000 THEN 'good'
+ELSE 'Need Improvement'
+END as sale_performance
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+ORDER BY revenue DESC;
+
+
+---Q52..Use CASE WHEN to identify employees with and without managers.
+
+SELECT e.Employee_Name,
+CASE 
+	WHEN Manager_ID is NULL THEN 'Employees'
+	ELSE 'manager'
+END as identify_Manager
+FROM Employees e;
+
+---Q53..Use CASE WHEN with GROUP BY to count employees in each salary category
+
+SELECT 
+CASE 
+WHEN Salary &gt; 75000 THEN 'high'
+WHEN Salary BETWEEN 50000 AND 75000 THEN 'good'
+ELSE 'Need Improvement'
+END as sal_catagory,
+count(*) as total_employee
+FROM Employees 
+GROUP BY sal_catagory;
+
+
+</sql><sql name="Subqueries">---Q54..Find employees earning more than the average salary
+
+SELECT Employee_Name,Salary
+FROM Employees 
+WHERE Salary &gt;(SELECT avg(Salary) As avg_sal FROM Employees)
+
+---Q55..Find the employee receiving the highest salary.
+
+SELECT Employee_Name,Salary
+FROM Employees
+WHERE Salary =(SELECT max(Salary) as max_Sal FROM Employees)
+
+---Q56..Find employees earning more than Ali.
+
+SELECT Employee_Name,Salary
+FROM Employees
+WHERE Salary &gt; (SELECT Salary FROM Employees WHERE Employee_Name ='Ali');
+
+---Q57..Find employees working in the Sales department using a subquery
+
+SELECT e.Employee_Name
+FROM Employees as e
+JOIN (SELECT d.dept_name FROM Department as d where dept_name = 'Sales') as t
+ON e.dept_id = d.dept_id;
+
+SELECT dept_name
+FROM Department WHERE dept_name = 'Sales'
+
+--Q58..Find customers who have made at least one purchase using EXISTS.
+
+SELECT c.Customer_Name
+FROM customers c
+WHERE EXISTS (
+SELECT 1
+FROM Sales s
+WHERE c.Customer_ID = s.Customer_ID 
+);
+
+---Q59..Find customers who have never made a purchase using NOT EXISTS.
+
+SELECT c.Customer_Name
+FROM customers c
+WHERE NOT EXISTS(SELECT 1 FROM Sales s 
+WHERE c.Customer_ID = s.Customer_ID);
+
+---Q60..Find employees whose salary is greater than their department's average salary.
+
+SELECT e1.Employee_Name,
+       e1.dept_id,
+       e1.Salary
+FROM Employees e1
+WHERE e1.Salary &gt; (
+    SELECT AVG(e2.Salary)
+    FROM Employees e2
+    WHERE e2.dept_id = e1.dept_id
+);
+
+
+---Q61..Find the second-highest salary using a subquery.
+
+SELECT Salary FROM Employees
+WHERE Salary &lt;(SELECT max(Salary) FROM Employees)
+ORDER BY Salary DESC
+LIMIT 1;
+
+--Q62..Find products priced above the average product price.
+
+SELECT Price FROM 
+Products 
+WHERE Price &gt;(SELECT avg(Price) as avg_product_price FROM Products)
+
+</sql><sql name="CTE">---Q63..Create a CTE to calculate average employee salary.
+WITH avg_emp_sal as(
+	SELECT avg(Salary) as avg_sal FROM 
+	Employees
+)
+SELECT avg_sal FROM  avg_emp_sal;
+
+
+--Q64..Use a CTE to display employees earning above the average salary
+
+WITH emp_above_sal As (
+	SELECT avg(Salary) as avg_sal
+	FROM Employees 
+)
+SELECT Employee_Name,
+	   Salary
+FROM Employees
+WHERE Salary &gt; (SELECT avg_sal FROM emp_above_sal )
+
+---Q65..Create a CTE to calculate employee-wise total sales revenue.
+
+WITH employee_wise_sal As(
+	 SELECT e.Employee_Name,sum(s.Quantity * p.price) as total_revenue
+	 FROM Sales s
+	 JOIN Products p ON s.Product_ID = p.Product_ID
+	 JOIN Employees e ON e.Employee_ID = s.Employee_ID
+	 GROUP BY e.Employee_Name
+	 ORDER BY total_revenue DESC
+	 LIMIT 1
+)
+SELECT Employee_Name ,total_revenue 
+FROM employee_wise_sal
+
+--Q66..Find the top-selling employee using a CTE.
+
+WITH top_selling_employee As (
+	 SELECT e.Employee_Name, sum(s.Quantity * p.Price) as total_Sale
+	 from Sales s 
+	 JOIN Products p ON s.Product_ID = p.Product_ID
+	 JOIN Employees e ON e.Employee_ID = s.Employee_ID
+	 GROUP	BY e.Employee_Name
+)
+SELECT Employee_Name,total_Sale
+FROM top_selling_employee
+ORDER BY total_Sale DESC
+LIMIT 1
+
+---Q67..Create a CTE to calculate department-wise average salaries.
+
+WITH dept_wise_avg AS(
+	 SELECT d.dept_name,avg(e.Salary) as avg_sal
+	 FROM Employees e
+	 JOIN Department d
+	 ON e.dept_id = d.dept_id
+	 GROUP BY d.dept_name
+)
+SELECT dept_name,avg_sal
+FROM dept_wise_avg 
+
+
+--Q68..Use multiple CTEs to compare employee sales revenue with average sales revenue.
+
+WITH employee_sales_revenue As(
+	SELECT e.Employee_Name,sum(s.Quantity * p.Price) as total_revenue
+	FROM Sales s
+	JOIN Products p ON s.Product_ID = p.Product_ID
+	JOIN Employees e ON e.Employee_ID = s.Employee_ID
+	GROUP BY  e.Employee_Name
+),
+avg_sal_revenue As(
+
+SELECT round(avg(s.Quantity * p.Price),2 )as avg_revenue
+	FROM Sales s
+	JOIN Products p ON s.Product_ID = p.Product_ID
+)
+
+SELECT
+		Employee_Name,
+		total_revenue,
+		avg_revenue,
+		total_revenue - avg_revenue
+
+FROM employee_sales_revenue
+CROSS JOIN avg_sal_revenue;
+
+---------------------------------------------------------
+
+WITH employee_sales_revenue As(
+	SELECT e.Employee_Name,sum(s.Quantity * p.Price) as total_revenue
+	FROM Sales s
+	JOIN Products p ON s.Product_ID = p.Product_ID
+	JOIN Employees e ON e.Employee_ID = s.Employee_ID
+	GROUP BY  e.Employee_Name
+),
+avg_sal_revenue As(
+
+SELECT round(avg(s.Quantity * p.Price),2 )as avg_revenue
+	FROM Sales s
+	JOIN Products p ON s.Product_ID = p.Product_ID
+)
+
+SELECT
+	Employee_Name,
+	total_revenue,
+	avg_revenue,
+	CASE 
+	WHEN total_revenue &gt; avg_revenue THEN 'high From avg'
+	WHEN total_revenue &lt; avg_revenue THEN 'lower from  avg'
+    ELSE '--'
+	END as comparison
+
+FROM employee_sales_revenue
+CROSS JOIN avg_sal_revenue;
+
+WITH RECURSIVE Numbers AS (
+    SELECT 1 AS n
+    UNION ALL
+    SELECT n + 1
+    FROM Numbers
+    WHERE n &lt; 10
+)
+SELECT n FROM Numbers;
+
+
+WITH RECURSIVE Hierarchy AS (
+    -- 1. Sab se upar wala boss (Level 1)
+    SELECT Employee_ID,
+           Employee_Name,
+           Manager_ID,
+           1 AS level
+    FROM Employees
+    WHERE Manager_ID IS NULL
+
+    UNION ALL
+
+    -- 2. Har boss ke neeche kaam karne walon ko jorte jayen
+    SELECT e.Employee_ID,
+           e.Employee_Name,
+           e.Manager_ID,
+           h.level + 1
+    FROM Employees e
+    JOIN Hierarchy h ON e.Manager_ID = h.Employee_ID
+)
+SELECT * FROM Hierarchy;
+
+
+
+</sql><sql name="window functions ">---Q69..Use ROW_NUMBER() to assign a unique number to each employee according to salary.
+
+SELECT Employee_Name,
+	   Salary,
+ row_number () OVER(ORDER BY Salary DESC) as row_num
+ FROM Employees;
+ 
+---Q70..Use RANK() to rank employees based on salary.
+
+SELECT Employee_Name,
+	   Salary,
+	   rank() OVER (ORDER BY Salary DESC) as Emp_rank
+FROM Employees;
+
+---Q70..Use PARTITION BY to rank employees department-wise.
+
+SELECT d.dept_name,
+	   e.Employee_Name,
+	   e.Salary,
+rank() OVER(PARTITION BY d.dept_name ORDER BY e.Salary DESC) as dept_rank	
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id;
+
+
+--Q71..Use SUM() OVER() to calculate running total of sales.
+
+SELECT s.Sale_ID,
+       s.Sale_Date,
+       (s.Quantity * p.Price) AS sale_amount,
+       SUM(s.Quantity * p.Price) OVER(ORDER BY s.Sale_ID) AS running_total
+FROM Sales s
+JOIN Products p ON s.Product_ID = p.Product_ID;
+
+---Q72..Use AVG() OVER() to calculate department-wise average salary.
+
+SELECT d.dept_name,
+	   e.Employee_Name,
+	   e.Salary,
+	avg(e.Salary)OVER(PARTITION BY d.dept_name) as avg_sal	
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id;
+
+
+SELECT Employee_ID,
+		Salary,
+	lag(Salary) OVER(ORDER BY Employee_ID) as previous_quantity 
+	FROM Employees;
+		
+SELECT Employee_ID,
+		Salary,
+	lead(Salary) OVER(ORDER BY Employee_ID) as previous_quantity 
+	FROM Employees;</sql><sql name="Business analytics reports">---Q1..Total number of employees
+
+SELECT count(*) Employee_total FROM Employees;
+
+--Q2..Total number of departments
+
+SELECT count(*) as total_department FROM Department;
+
+--Q3..Department-wise employee count.
+
+SELECT d.dept_name, count(*) total_emp
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY dept_name;
+
+--Q4..Department-wise average salary.
+
+SELECT d.dept_name, round (avg(Salary),2)as avg_sal
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id
+GROUP BY dept_name;
+
+--Q5..Highest-paid employee.
+
+SELECT Employee_Name,Salary as Highest_paid_Employee
+FROM Employees
+WHERE Salary =(SELECT max(Salary) FROM Employees);
+
+--Q6..Lowest-paid employee
+
+SELECT Employee_Name,Salary as lowest_paid
+FROM Employees
+WHERE Salary =(SELECT min(Salary) FROM Employees);
+
+--Q7..Total sales revenue
+
+SELECT sum(s.Quantity * p.Price) as Total_sales_revenue
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID;
+
+---Q8..Monthly sales performance.
+SELECT strftime('%Y-%m',s.Sale_Date) as sale_month,
+		count(s.Sale_ID) as total_orders,
+		sum(s.Quantity * p.Price) as monthly_revenue
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY sale_month
+ORDER BY sale_month;
+
+
+---Q9..Top five selling employees.
+SELECT Employee_Name,
+	   sum(s.Quantity * p.Price) as total_sales
+FROM Sales s
+JOIN Products p ON s.Product_ID = p.Product_ID
+JOIN Employees e ON e.Employee_ID = s.Employee_ID
+GROUP BY e.Employee_ID,e.Employee_Name
+ORDER BY  total_sales DESC
+LIMIT 5;
+
+
+--Q10..Top three selling products.
+SELECT p.Product_ID,
+	   p.Product_Name,
+	   sum(s.Quantity * p.Price) as total_sales
+FROM Sales s
+JOIN Products p ON s.Product_ID = p.Product_ID
+GROUP BY p.Product_ID,p.Product_Name
+ORDER BY  total_sales DESC
+LIMIT 3;
+
+--Q11..Customers with the highest purchase amounts.
+SELECT c.Customer_ID,
+	   c.Customer_Name,
+	   sum(s.Quantity * p.Price) as total_purchase
+FROM Sales s
+JOIN customers c ON c.Customer_ID = s.Customer_ID
+JOIN Products p ON s.Product_ID = p.Product_ID
+GROUP BY c.Customer_ID,c.Customer_Name
+ORDER BY  total_purchase DESC;
+
+
+---Q12..Employees without sales.
+SELECT e.Employee_ID,
+	   e.Employee_Name,
+	   s.Sale_ID
+FROM Employees e
+LEFT JOIN Sales s
+ON e.Employee_ID = s.Employee_ID
+WHERE s.Sale_ID is NULL;
+
+--Q13..Department-wise employee rankings.
+SELECT e.Employee_ID,
+	   e.Employee_Name,
+	   e.Salary,
+	   d.dept_name,
+	   dense_rank() OVER(PARTITION BY d.dept_name ORDER BY e.Salary DESC ) as dept_ranking
+FROM Employees e
+JOIN Department d
+ON e.dept_id = d.dept_id;
+
+
+--Q14..Monthly sales growth comparison.
+WITH monthly_sales AS (SELECT strftime('%Y-%m',s.Sale_Date) as sale_month,
+		sum(s.Quantity * p.Price) as monthly_revenue
+FROM Sales s
+JOIN Products p
+ON s.Product_ID = p.Product_ID
+GROUP BY sale_month)
+
+SELECT sale_month,
+	   monthly_revenue,
+	   LAG(monthly_revenue) OVER(ORDER BY sale_month) AS prev_month_revenue,
+	   monthly_revenue -LAG(monthly_revenue) OVER(ORDER BY sale_month) AS sale_growth
+	   FROM monthly_sales
+	   ORDER BY sale_month;
+	   
+
+---Q15..Employee sales contribution percentage.
+WITH emp_sales AS(
+	SELECT e.Employee_Name,
+	sum(s.Quantity * p.Price) as emp_sal
+FROM Employees e
+JOIN Sales s ON e.Employee_ID = s.Employee_ID
+JOIN Products p ON p.Product_ID = s.Product_ID
+GROUP BY e.Employee_ID,e.Employee_Name
+)
+SELECT Employee_Name,
+       emp_sal,
+       round((emp_sal * 100.0)/ sum(emp_sal) OVER(),2) as contribution_percentage
+FROM emp_sales 
+ORDER BY contribution_percentage DESC;
+</sql><current_tab id="10"/></tab_sql></sqlb_project>
